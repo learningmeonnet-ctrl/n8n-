@@ -1,0 +1,22 @@
+{
+  "id": "health.medicine",
+  "name": "Health / medicine (educational)",
+  "version": 1,
+  "category": "health_education",
+  "provenance": "RIO built-in",
+  "confidence": 0.6,
+  "lastReviewedAt": "2026-12-02",
+  "visualOntology": "Anatomy, physiology, condition, treatment. Educational only — no medical advice. All claims require verified sources; anatomical depictions must be accurate.",
+  "entities": [
+    {
+      "id": "med.cell",
+      "canonicalName": "cell",
+      "semanticCategory": "biological_unit",
+      "visualAttributes": ["membrane", "nucleus", "cytoplasm"],
+      "function": "Basic unit of life.",
+      "confidence": 0.95
+    }
+  ],
+  "commonMisconceptions": ["Educational depictions are not diagnoses.", "Do not fabricate treatment efficacy."],
+  "qualityChecks": ["claim_verification", "no_medical_advice", "anatomical_accuracy"]
+}

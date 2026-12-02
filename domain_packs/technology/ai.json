@@ -1,0 +1,31 @@
+{
+  "id": "technology.ai",
+  "name": "AI / computing",
+  "version": 1,
+  "category": "technology",
+  "provenance": "RIO built-in",
+  "confidence": 0.85,
+  "lastReviewedAt": "2026-12-02",
+  "visualOntology": "Model, training, inference, data, neural network, chip, server. Distinguish capability from hype; avoid the 'machine metaphor' as literal architecture.",
+  "entities": [
+    {
+      "id": "ai.model",
+      "canonicalName": "AI model",
+      "semanticCategory": "software_system",
+      "visualAttributes": ["interface", "parameters", "weights"],
+      "function": "A program that maps inputs to outputs.",
+      "forbiddenSubstitutions": ["a physical factory", "a human brain"],
+      "confidence": 0.9
+    },
+    {
+      "id": "ai.chip",
+      "canonicalName": "AI accelerator chip",
+      "semanticCategory": "hardware",
+      "visualAttributes": ["circuit", "silicon", "cores"],
+      "function": "Hardware that performs matrix math for inference.",
+      "confidence": 0.85
+    }
+  ],
+  "commonMisconceptions": ["AI models 'understand' like humans.", "A chip diagram equals model architecture."],
+  "qualityChecks": ["capability_not_overstated", "literal_vs_metaphor_labelled"]
+}

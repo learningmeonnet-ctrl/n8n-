@@ -1,0 +1,13 @@
+{
+  "registryVersion": 1,
+  "generatedAt": "2026-12-02",
+  "packs": [
+    { "id": "core.general", "category": "core", "file": "core/general.json", "version": 1 },
+    { "id": "science.scientific_method", "category": "science", "file": "science/scientific_method.json", "version": 1 },
+    { "id": "science.physics", "category": "science", "file": "science/physics.json", "version": 1 },
+    { "id": "technology.computing", "category": "technology", "file": "technology/computing.json", "version": 1 },
+    { "id": "technology.ai", "category": "technology", "file": "technology/ai.json", "version": 1 },
+    { "id": "health.medicine", "category": "health_education", "file": "health_education/medicine.json", "version": 1 }
+  ],
+  "note": "Starter offline domain packs. Extend to all categories in master prompt §8. One authoritative registry + per-pack files; lazy-load large packs."
+}

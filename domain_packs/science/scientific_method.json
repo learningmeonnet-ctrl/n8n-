@@ -1,0 +1,38 @@
+{
+  "id": "science.scientific_method",
+  "name": "Scientific method",
+  "version": 1,
+  "category": "science",
+  "provenance": "RIO built-in",
+  "confidence": 0.95,
+  "lastReviewedAt": "2026-12-02",
+  "visualOntology": "Hypothesis, experiment, observation, control, variable, measurement, conclusion. Diagram-friendly; avoid implying causality without evidence.",
+  "entities": [
+    {
+      "id": "sci.hypothesis",
+      "canonicalName": "hypothesis",
+      "semanticCategory": "abstract_concept",
+      "visualAttributes": ["statement", "testable"],
+      "function": "A proposed explanation to be tested.",
+      "confidence": 0.95
+    },
+    {
+      "id": "sci.experiment",
+      "canonicalName": "experiment",
+      "semanticCategory": "process",
+      "visualAttributes": ["setup", "control", "variable", "measurement"],
+      "function": "A controlled test of a hypothesis.",
+      "confidence": 0.95
+    },
+    {
+      "id": "sci.control",
+      "canonicalName": "control group",
+      "semanticCategory": "experimental_element",
+      "visualAttributes": ["baseline", "comparison"],
+      "function": "Baseline for comparison.",
+      "confidence": 0.9
+    }
+  ],
+  "commonMisconceptions": ["Correlation is not causation.", "A single experiment does not prove a theory."],
+  "qualityChecks": ["causal_claim_verified", "evidence_provenance"]
+}

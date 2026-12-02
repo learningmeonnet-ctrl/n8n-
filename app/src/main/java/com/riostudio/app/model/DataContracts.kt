@@ -437,3 +437,76 @@ data class AssetReference(
     val semanticRole: String?,
     val confidence: Double = 1.0
 )
+
+// =======================================================================
+// HyperFrames composition manifest
+// =======================================================================
+
+@Serializable
+data class HyperFramesCompositionManifest(
+    val id: String,
+    val projectId: String,
+    val canvasWidth: Int,
+    val canvasHeight: Int,
+    val fps: Int,
+    val durationSeconds: Double,
+    val scenes: List<CompositionScene> = emptyList(),
+    val assets: List<CompositionAsset> = emptyList(),
+    val captions: List<CompositionCaption> = emptyList(),
+    val audio: List<CompositionAudio> = emptyList(),
+    val transitions: List<CompositionTransition> = emptyList(),
+    val createdAtMs: Long = System.currentTimeMillis()
+)
+
+@Serializable
+data class CompositionScene(
+    val id: String,
+    val startSecond: Double,
+    val endSecond: Double,
+    val shots: List<CompositionShot> = emptyList()
+)
+
+@Serializable
+data class CompositionShot(
+    val id: String,
+    val startFrame: Int,
+    val endFrameExclusive: Int,
+    val htmlTemplate: String?,
+    val css: String?,
+    val javascript: String?,
+    val deterministic: Boolean = true
+)
+
+@Serializable
+data class CompositionAsset(
+    val id: String,
+    val uri: String,
+    val type: String
+)
+
+@Serializable
+data class CompositionCaption(
+    val id: String,
+    val text: String,
+    val startSecond: Double,
+    val endSecond: Double,
+    val position: String = "lower"
+)
+
+@Serializable
+data class CompositionAudio(
+    val id: String,
+    val uri: String,
+    val type: String, // narration | music | sfx
+    val startSecond: Double,
+    val volumeDb: Double = 0.0
+)
+
+@Serializable
+data class CompositionTransition(
+    val id: String,
+    val fromShotId: String,
+    val toShotId: String,
+    val type: String, // cut | fade | dissolve | match_cut | graphic_transition
+    val atSecond: Double
+)

@@ -1,0 +1,21 @@
+{
+  "id": "core.general",
+  "name": "General knowledge",
+  "version": 1,
+  "category": "core",
+  "provenance": "RIO built-in",
+  "confidence": 0.9,
+  "lastReviewedAt": "2026-12-02",
+  "visualOntology": "Fallback domain for topics that do not match a specialist pack. Use literal visual encoding only for well-defined common objects.",
+  "entities": [
+    {
+      "id": "gen.object",
+      "canonicalName": "object",
+      "semanticCategory": "generic",
+      "visualAttributes": ["shape", "color", "material"],
+      "confidence": 0.5
+    }
+  ],
+  "commonMisconceptions": ["Do not substitute a generic object for a domain-specific subject."],
+  "qualityChecks": ["semantic_accuracy", "object_identity"]
+}
