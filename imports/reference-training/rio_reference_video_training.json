@@ -1,0 +1,653 @@
+{
+  "dataset_record_id": "RIO-REF-2026-12-02-001",
+  "source_video": {
+    "filename": "1000131970.mp4",
+    "duration_seconds": 71.127708,
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "frame_rate_fps": 30,
+    "video_codec": "hevc",
+    "audio_codec": "aac",
+    "audio_sample_rate_hz": 44100,
+    "audio_channels": 2
+  },
+  "annotation": {
+    "method": "visual review of sampled frames and timeline inspection",
+    "time_boundaries": "approximate story-beat boundaries, not frame-accurate shot boundaries",
+    "visible_language": "Portuguese (Brazilian)",
+    "audio_transcription_status": "not_transcribed",
+    "audio_subjective_quality_status": "not_auditioned",
+    "confidence_note": "Visible objects, broad scene progression, format, and major on-screen labels are high confidence. Exact narration, camera lens, and precise cut points are not established."
+  },
+  "creative_intent": {
+    "inferred_genre": "short-form product/workflow promotion",
+    "format": "stylized 3D CGI motion-design explainer",
+    "primary_goal": "present an AI-assisted content production workflow as one connected system",
+    "audience": "social-media creators / people interested in AI-assisted content workflows",
+    "viewer_journey": [
+      "curiosity",
+      "capability_understanding",
+      "workflow_understanding",
+      "anticipated_results",
+      "social_proof",
+      "brand_recall"
+    ],
+    "protagonist": "a stylized content-machine metaphor",
+    "cta": "creator handle / Instagram profile branding",
+    "factuality_warning": "The machine is symbolic. Displayed views/follower figures are promotional graphics and are not independently verified by the clip."
+  },
+  "style_profile": {
+    "medium": "3D_CGI_motion_design",
+    "realism_level": "stylized_simplified_geometry",
+    "palette": {
+      "dominant": [
+        "deep_teal_navy",
+        "warm_brown",
+        "cream",
+        "charcoal"
+      ],
+      "accent": [
+        "orange",
+        "white",
+        "green"
+      ]
+    },
+    "materials": [
+      "matte_plastic",
+      "dark_glossy_screens",
+      "simple_metal",
+      "paper_or_UI_cards",
+      "emissive_accents"
+    ],
+    "lighting": "soft_warm_key_with_gentle_shadows_and_emissive_orange_accents",
+    "composition": "central_hero_object_with_secondary_information_panels_entering_around_it",
+    "camera_language": [
+      "establishing_view",
+      "three_quarter_product_view",
+      "push_in",
+      "close_detail",
+      "oblique_tracking",
+      "reframe_to_UI",
+      "phone_screen_push_in"
+    ],
+    "motion_language": [
+      "lid_open",
+      "module_reveal",
+      "card_rise",
+      "connector_insert",
+      "signal_rings",
+      "magnifier_select",
+      "calendar_arrange",
+      "bars_grow",
+      "phone_array_reveal",
+      "time_jump",
+      "brand_fade"
+    ],
+    "caption_style": "large_white_sans_serif_captions_near_lower_region",
+    "watermark": "@IGAO.IA"
+  },
+  "story_pattern": [
+    {
+      "step": 1,
+      "name": "ANCHOR",
+      "function": "create_curiosity around one persistent hero object"
+    },
+    {
+      "step": 2,
+      "name": "REVEAL",
+      "function": "expose inner modules and capabilities"
+    },
+    {
+      "step": 3,
+      "name": "CONNECT",
+      "function": "show interfaces or external destinations"
+    },
+    {
+      "step": 4,
+      "name": "DISCOVER",
+      "function": "turn research/choice into visible examples"
+    },
+    {
+      "step": 5,
+      "name": "PLAN",
+      "function": "organize outputs into a sequence"
+    },
+    {
+      "step": 6,
+      "name": "SCHEDULE",
+      "function": "make publishing cadence explicit"
+    },
+    {
+      "step": 7,
+      "name": "SCALE",
+      "function": "show repeated outputs and distribution"
+    },
+    {
+      "step": 8,
+      "name": "PROVE",
+      "function": "show verified evidence/results"
+    },
+    {
+      "step": 9,
+      "name": "CONVERT",
+      "function": "end with a clear next action or brand destination"
+    }
+  ],
+  "semantic_visual_map": [
+    {
+      "concept": "AI skill / capability pack",
+      "visual_encoding": "small labelled input card/module",
+      "encoding_type": "symbolic",
+      "literal_truth": false
+    },
+    {
+      "concept": "external social-platform connector",
+      "visual_encoding": "plug or port plus platform icons",
+      "encoding_type": "diagrammatic_symbolic",
+      "literal_truth": false
+    },
+    {
+      "concept": "prompt",
+      "visual_encoding": "written prompt card",
+      "encoding_type": "symbolic",
+      "literal_truth": false
+    },
+    {
+      "concept": "trend discovery",
+      "visual_encoding": "topic board, cards, magnifying glass",
+      "encoding_type": "metaphorical",
+      "literal_truth": false
+    },
+    {
+      "concept": "content plan",
+      "visual_encoding": "weekday rail populated by video cards",
+      "encoding_type": "diagrammatic",
+      "literal_truth": false
+    },
+    {
+      "concept": "publishing schedule",
+      "visual_encoding": "weekly agenda board and time label",
+      "encoding_type": "diagrammatic",
+      "literal_truth": false
+    },
+    {
+      "concept": "analytics",
+      "visual_encoding": "phone dashboards, counters, rising bars",
+      "encoding_type": "diagrammatic",
+      "literal_truth": "metrics_are_unverified"
+    },
+    {
+      "concept": "published outputs",
+      "visual_encoding": "lineup of phone screens",
+      "encoding_type": "symbolic",
+      "literal_truth": false
+    }
+  ],
+  "story_beats": [
+    {
+      "beat_id": "B01",
+      "start_s": 0.0,
+      "end_s": 5.0,
+      "timing_is_approximate": true,
+      "function": "anchor_curiosity",
+      "visual_description": "A compact cream-and-charcoal machine sits on a desk in a dark room; the camera moves closer to the hero object.",
+      "subjects": [
+        "content_machine",
+        "desk",
+        "lamp",
+        "window",
+        "plant"
+      ],
+      "camera": {
+        "shot_scale": "establishing_to_medium_product_view",
+        "angle": "three_quarter_front",
+        "movement": "push_in_or_reframe",
+        "confidence": "medium"
+      },
+      "motion": [
+        "camera_moves_toward_machine"
+      ],
+      "on_screen_text": [
+        "tudo"
+      ],
+      "viewer_takeaway": "There is a central system worth understanding.",
+      "continuity_anchor": "same_machine_design_and_orange_top_emblem"
+    },
+    {
+      "beat_id": "B02",
+      "start_s": 5.0,
+      "end_s": 12.0,
+      "timing_is_approximate": true,
+      "function": "reveal_mechanism",
+      "visual_description": "The lid opens and reveals gears, a glowing orange centre, and a small explainer-style display.",
+      "subjects": [
+        "content_machine",
+        "lid",
+        "gears",
+        "glowing_core",
+        "display"
+      ],
+      "camera": {
+        "shot_scale": "close_up",
+        "angle": "slightly_high_three_quarter",
+        "movement": "push_in",
+        "confidence": "medium"
+      },
+      "motion": [
+        "lid_opens",
+        "gears_reveal",
+        "central_core_emits_light"
+      ],
+      "on_screen_text": [
+        "instale",
+        "vídeos explicativos"
+      ],
+      "viewer_takeaway": "The machine contains multiple capabilities or steps.",
+      "continuity_anchor": "machine_shell_lid_and_control_panel_remain_identical"
+    },
+    {
+      "beat_id": "B03",
+      "start_s": 12.0,
+      "end_s": 18.0,
+      "timing_is_approximate": true,
+      "function": "map_capabilities",
+      "visual_description": "Labels identify explainer videos, animations, and on-screen text; a multicolour editing timeline appears below the machine.",
+      "subjects": [
+        "content_machine",
+        "feature_labels",
+        "editing_timeline",
+        "skill_module"
+      ],
+      "camera": {
+        "shot_scale": "medium_product_view",
+        "angle": "frontal_slightly_high",
+        "movement": "pull_back",
+        "confidence": "medium"
+      },
+      "motion": [
+        "feature_labels_appear",
+        "timeline_segments_reveal"
+      ],
+      "on_screen_text": [
+        "vídeos explicativos",
+        "animações",
+        "textos na tela",
+        "skill"
+      ],
+      "viewer_takeaway": "The system combines video, animation, and on-screen text.",
+      "continuity_anchor": "same_machine_plus_new_feature_panels"
+    },
+    {
+      "beat_id": "B04",
+      "start_s": 18.0,
+      "end_s": 26.0,
+      "timing_is_approximate": true,
+      "function": "connect_distribution_channels",
+      "visual_description": "A mast emits concentric signal rings while Instagram-, TikTok-, and YouTube-style phone panels rise behind the machine.",
+      "subjects": [
+        "content_machine",
+        "signal_mast",
+        "signal_rings",
+        "platform_phone_panels"
+      ],
+      "camera": {
+        "shot_scale": "hero_medium_wide",
+        "angle": "slightly_high_front",
+        "movement": "reframe_and_subtle_orbit",
+        "confidence": "medium"
+      },
+      "motion": [
+        "signal_rings_expand",
+        "platform_panels_rise",
+        "small_metric_bars_appear"
+      ],
+      "on_screen_text": [
+        "conector",
+        "métricas"
+      ],
+      "viewer_takeaway": "The workflow connects to multiple publishing platforms.",
+      "continuity_anchor": "machine_remains_center_anchor"
+    },
+    {
+      "beat_id": "B05",
+      "start_s": 26.0,
+      "end_s": 34.0,
+      "timing_is_approximate": true,
+      "function": "discover_and_select_topic",
+      "visual_description": "A topic board titled 'em alta no seu nicho' shows explainer ideas and relative multipliers; a magnifying glass focuses attention on a selected idea.",
+      "subjects": [
+        "trend_board",
+        "topic_cards",
+        "magnifying_glass",
+        "phone_content_cards",
+        "keyboard"
+      ],
+      "camera": {
+        "shot_scale": "medium_to_close_detail",
+        "angle": "oblique_side_view",
+        "movement": "track_or_reframe_toward_board",
+        "confidence": "medium"
+      },
+      "motion": [
+        "topic_cards_display",
+        "magnifier_moves_to_selected_card",
+        "selected_topic_card_emphasized"
+      ],
+      "on_screen_text": [
+        "em alta no seu nicho",
+        "busca ideias"
+      ],
+      "viewer_takeaway": "The system finds and selects ideas relevant to a niche.",
+      "continuity_anchor": "topic_board_and_selected_card_must_match_across_views"
+    },
+    {
+      "beat_id": "B06",
+      "start_s": 34.0,
+      "end_s": 40.0,
+      "timing_is_approximate": true,
+      "function": "organize_content_plan",
+      "visual_description": "Sample video thumbnails are arranged along a rail labelled by weekdays; the skill, connector, and prompt modules are visible near the machine.",
+      "subjects": [
+        "weekday_rail",
+        "video_cards",
+        "skill_module",
+        "connector_module",
+        "prompt_card",
+        "content_machine"
+      ],
+      "camera": {
+        "shot_scale": "medium_wide",
+        "angle": "oblique_three_quarter",
+        "movement": "lateral_track",
+        "confidence": "medium"
+      },
+      "motion": [
+        "video_cards_align_to_weekdays",
+        "modules_remain_visible"
+      ],
+      "on_screen_text": [
+        "SEG",
+        "TER",
+        "QUA",
+        "QUI",
+        "SEX",
+        "SÁB",
+        "DOM"
+      ],
+      "viewer_takeaway": "The selected ideas become a structured weekly content plan.",
+      "continuity_anchor": "weekday_order_and_card_assignment_remain_consistent"
+    },
+    {
+      "beat_id": "B07",
+      "start_s": 40.0,
+      "end_s": 44.0,
+      "timing_is_approximate": true,
+      "function": "make_schedule_explicit",
+      "visual_description": "A large weekly agenda board appears with a daily publication time.",
+      "subjects": [
+        "weekly_agenda_board",
+        "content_machine",
+        "video_cards"
+      ],
+      "camera": {
+        "shot_scale": "medium_wide",
+        "angle": "frontal_oblique",
+        "movement": "controlled_reframe",
+        "confidence": "medium"
+      },
+      "motion": [
+        "agenda_board_enters_frame"
+      ],
+      "on_screen_text": [
+        "Agenda da semana",
+        "1 vídeo por dia · 18:00",
+        "e ele programa"
+      ],
+      "viewer_takeaway": "The workflow is represented as a scheduled cadence.",
+      "continuity_anchor": "calendar_days_and_time_label_remain_legible"
+    },
+    {
+      "beat_id": "B08",
+      "start_s": 44.0,
+      "end_s": 52.0,
+      "timing_is_approximate": true,
+      "function": "show_performance_growth",
+      "visual_description": "Platform panels show animated counters and rising bars while a glowing path/ring encircles the machine.",
+      "subjects": [
+        "content_machine",
+        "platform_phone_panels",
+        "metric_counters",
+        "growth_bars",
+        "illuminated_ring"
+      ],
+      "camera": {
+        "shot_scale": "hero_medium_view",
+        "angle": "three_quarter_front",
+        "movement": "orbit_or_smooth_reframe",
+        "confidence": "medium"
+      },
+      "motion": [
+        "metric_counters_change",
+        "bars_grow",
+        "illuminated_ring_moves"
+      ],
+      "on_screen_text": [
+        "é o seguinte"
+      ],
+      "viewer_takeaway": "Published content is associated with measurable performance in the promotion.",
+      "factuality": "promotional_metrics_unverified",
+      "continuity_anchor": "metrics_should_be_identical_to_verified_source_data_in_real_projects"
+    },
+    {
+      "beat_id": "B09",
+      "start_s": 52.0,
+      "end_s": 56.0,
+      "timing_is_approximate": true,
+      "function": "show_multiple_outputs",
+      "visual_description": "A row of individual phone screens displays several finished explainer-style posts.",
+      "subjects": [
+        "phone_output_array",
+        "content_machine"
+      ],
+      "camera": {
+        "shot_scale": "medium_wide",
+        "angle": "oblique_front",
+        "movement": "lateral_reframe",
+        "confidence": "medium"
+      },
+      "motion": [
+        "multiple_phones_reveal_or_align"
+      ],
+      "on_screen_text": [
+        "cada vídeo publicado"
+      ],
+      "viewer_takeaway": "The process can produce a series of distinct content outputs.",
+      "continuity_anchor": "each_thumbnail_is_a_distinct_video_asset"
+    },
+    {
+      "beat_id": "B10",
+      "start_s": 56.0,
+      "end_s": 60.0,
+      "timing_is_approximate": true,
+      "function": "time_jump_and_hands_off_payoff",
+      "visual_description": "The setting changes to a bedside table with a phone and a digital clock reading 7:00; dawn is visible through the window.",
+      "subjects": [
+        "bedside_table",
+        "phone",
+        "digital_clock",
+        "window",
+        "plant"
+      ],
+      "camera": {
+        "shot_scale": "medium_environmental_detail",
+        "angle": "front_three_quarter",
+        "movement": "new_scene_establishing_reframe",
+        "confidence": "medium"
+      },
+      "motion": [
+        "environment_changes_from_workdesk_to_bedside",
+        "clock_shows_0700"
+      ],
+      "on_screen_text": [
+        "Seu"
+      ],
+      "viewer_takeaway": "The promotion implies the workflow can run while the creator is away.",
+      "factuality": "implied_claim_not_verified",
+      "continuity_anchor": "time_of_day_change_is_a_story_transition_not_same_physical_set"
+    },
+    {
+      "beat_id": "B11",
+      "start_s": 60.0,
+      "end_s": 68.0,
+      "timing_is_approximate": true,
+      "function": "show_profile_and_social_proof",
+      "visual_description": "The machine is beside a large phone showing a creator profile and a professional dashboard with view and follower counters.",
+      "subjects": [
+        "content_machine",
+        "social_profile_phone",
+        "dashboard",
+        "post_grid"
+      ],
+      "camera": {
+        "shot_scale": "close_up_on_phone",
+        "angle": "frontal_slightly_oblique",
+        "movement": "push_in",
+        "confidence": "medium"
+      },
+      "motion": [
+        "phone_ui_becomes_primary_focal_point",
+        "dashboard_counters_display"
+      ],
+      "on_screen_text": [
+        "a mesma SKILL que",
+        "Painel profissional · último mês",
+        "+15 mi visualizações",
+        "+50 mil novos seguidores"
+      ],
+      "viewer_takeaway": "The profile presents performance numbers as proof.",
+      "factuality": "figures_not_verified_by_source_video",
+      "continuity_anchor": "numbers_require_real_analytics_source_before_factual_reuse"
+    },
+    {
+      "beat_id": "B12",
+      "start_s": 68.0,
+      "end_s": 71.127708,
+      "timing_is_approximate": true,
+      "function": "brand_close",
+      "visual_description": "The image darkens; the Instagram icon and @IGAO.IA handle remain at the centre.",
+      "subjects": [
+        "instagram_icon",
+        "creator_handle",
+        "darkened_phone_background"
+      ],
+      "camera": {
+        "shot_scale": "graphic_end_card",
+        "angle": "frontal",
+        "movement": "fade_down",
+        "confidence": "high"
+      },
+      "motion": [
+        "background_darkens",
+        "brand_icon_and_handle_remain"
+      ],
+      "on_screen_text": [
+        "@IGAO.IA"
+      ],
+      "viewer_takeaway": "Remember the creator/brand identity.",
+      "continuity_anchor": "brand_identity_is_final_focal_point"
+    }
+  ],
+  "quality_observations": {
+    "strengths": [
+      "Persistent visual anchor provides continuity across a multi-step workflow.",
+      "Abstract functions are mapped to concrete modules, boards, connectors, calendars, and phone outputs.",
+      "Smooth camera reframing and object reveals guide attention.",
+      "Consistent palette and shape language create a coherent product world.",
+      "The story progresses from capability to distribution to proof and branding."
+    ],
+    "improvements": [
+      "State the core promise earlier in the opening.",
+      "Increase essential UI and phone-screen text size for mobile readability.",
+      "Make the final action more explicit than a handle alone.",
+      "Show more operational evidence if the purpose is instructional rather than promotional."
+    ],
+    "do_not_learn_as_fact": [
+      "The illustrated machine is not evidence of literal software architecture.",
+      "Animated view and follower counters are not verified analytics.",
+      "The implied overnight automation result is not independently demonstrated."
+    ]
+  },
+  "learning_rules": [
+    {
+      "id": "R01",
+      "rule": "Maintain a persistent anchor object across related beats.",
+      "condition": "The topic describes a multi-stage process or system.",
+      "action": "Keep the same hero object and reveal modules around it.",
+      "exception": "Do not force an object metaphor onto emotional or human-centred stories."
+    },
+    {
+      "id": "R02",
+      "rule": "Map every important concept to a semantically appropriate visual.",
+      "condition": "A narration line contains a key noun, verb, or abstract concept.",
+      "action": "Select literal evidence first; use a diagram or metaphor only when literal depiction is unavailable or less clear.",
+      "exception": "Scientific, medical, safety, historical, and financial claims require factual visual fidelity."
+    },
+    {
+      "id": "R03",
+      "rule": "Make movement communicate an action or state change.",
+      "condition": "An object animates or enters the scene.",
+      "action": "Attach a semantic verb, start state, end state, cause, and target.",
+      "exception": "Decorative motion may be used sparingly but must not distract."
+    },
+    {
+      "id": "R04",
+      "rule": "Use close-ups to reveal details and wider views to restore context.",
+      "condition": "A detail is introduced or a module is explained.",
+      "action": "Sequence detail view with a contextual view that shows where it belongs.",
+      "exception": "Do not use repetitive push-ins when a diagram or cutaway communicates better."
+    },
+    {
+      "id": "R05",
+      "rule": "Treat on-screen metrics as evidence only when sourced.",
+      "condition": "A graphic displays views, followers, revenue, performance, or scientific measurements.",
+      "action": "Attach a verified source and timestamp; otherwise label as illustrative or remove.",
+      "exception": "Fictional stories may use invented values only when clearly fictional."
+    },
+    {
+      "id": "R06",
+      "rule": "Optimize essential text for the actual delivery screen.",
+      "condition": "Video is designed for a phone feed.",
+      "action": "Use large captions, short phrases, strong contrast, and safe-zone validation.",
+      "exception": "Dense UI can be decorative, but it must not contain essential information."
+    },
+    {
+      "id": "R07",
+      "rule": "Choose a story grammar based on subject and audience, not the previous reference style.",
+      "condition": "Starting a new project.",
+      "action": "Select among documentary, cinematic, diagrammatic, product-explainer, animation, or hybrid modes.",
+      "exception": "A client/user style lock may override the default if compatible with facts and output constraints."
+    }
+  ],
+  "training_use": {
+    "role": "positive_reference_for_stylized_3d_product_workflow_explainer",
+    "not_a_general_film_template": true,
+    "recommended_tasks": [
+      "intent_inference",
+      "story_beat_decomposition",
+      "camera_and_composition_analysis",
+      "semantic_visual_mapping",
+      "motion_semantics",
+      "editing_and_pacing",
+      "mobile_typography_QA",
+      "truth_and_claim_validation",
+      "style_transfer_without_story_copying"
+    ],
+    "human_review_required_for": [
+      "exact_shot_boundaries",
+      "full_audio_transcript",
+      "subjective_sound_quality",
+      "factual_verification_of_performance_claims"
+    ]
+  }
+}

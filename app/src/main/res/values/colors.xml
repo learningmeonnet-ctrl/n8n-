@@ -1,0 +1,13 @@
+<resources>
+    <!-- RIO Studio premium dark studio palette -->
+    <color name="background">#0E1013</color>
+    <color name="surface">#15181D</color>
+    <color name="elevated_surface">#1C2027</color>
+    <color name="main_text">#E8EAED</color>
+    <color name="secondary_text">#A3A9B3</color>
+    <color name="accent_blue">#4C8DFF</color>
+    <color name="success">#3FB27F</color>
+    <color name="warning">#E5A93B</color>
+    <color name="error">#E5534B</color>
+    <color name="surface_on_accent">#0E1013</color>
+</resources>

@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rio.local/schemas/director-training-record-v1.json",
+  "title": "RIO Director Training Record",
+  "description": "Versioned annotation contract for video-level intent, style, story beats, shots, assets, motion, editing, audio, and quality review.",
+  "type": "object",
+  "required": [
+    "dataset_record_id",
+    "source_video",
+    "annotation",
+    "creative_intent",
+    "style_profile",
+    "story_pattern",
+    "semantic_visual_map",
+    "story_beats",
+    "quality_observations",
+    "learning_rules",
+    "training_use"
+  ],
+  "properties": {
+    "dataset_record_id": {"type": "string", "minLength": 1},
+    "source_video": {
+      "type": "object",
+      "required": ["filename", "duration_seconds", "width", "height", "aspect_ratio", "frame_rate_fps", "video_codec"],
+      "properties": {
+        "filename": {"type": "string"},
+        "duration_seconds": {"type": "number", "exclusiveMinimum": 0},
+        "width": {"type": "integer", "minimum": 1},
+        "height": {"type": "integer", "minimum": 1},
+        "aspect_ratio": {"type": "string"},
+        "frame_rate_fps": {"type": "number", "exclusiveMinimum": 0},
+        "video_codec": {"type": "string"},
+        "audio_codec": {"type": ["string", "null"]},
+        "audio_sample_rate_hz": {"type": ["integer", "null"], "minimum": 1},
+        "audio_channels": {"type": ["integer", "null"], "minimum": 1}
+      },
+      "additionalProperties": true
+    },
+    "annotation": {
+      "type": "object",
+      "required": ["method", "time_boundaries", "audio_transcription_status", "confidence_note"],
+      "properties": {
+        "method": {"type": "string"},
+        "time_boundaries": {"type": "string"},
+        "visible_language": {"type": ["string", "null"]},
+        "audio_transcription_status": {"enum": ["complete", "partial", "not_transcribed", "not_present", "unknown"]},
+        "audio_subjective_quality_status": {"enum": ["auditioned", "not_auditioned", "not_present", "unknown"]},
+        "confidence_note": {"type": "string"},
+        "annotator_id": {"type": ["string", "null"]},
+        "review_status": {"enum": ["unreviewed", "machine_draft", "human_reviewed", "approved"]}
+      },
+      "additionalProperties": true
+    },
+    "creative_intent": {
+      "type": "object",
+      "required": ["inferred_genre", "format", "primary_goal", "viewer_journey"],
+      "properties": {
+        "inferred_genre": {"type": "string"},
+        "format": {"type": "string"},
+        "primary_goal": {"type": "string"},
+        "audience": {"type": ["string", "null"]},
+        "viewer_journey": {"type": "array", "items": {"type": "string"}},
+        "protagonist": {"type": ["string", "null"]},
+        "cta": {"type": ["string", "null"]},
+        "factuality_warning": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "style_profile": {"type": "object", "additionalProperties": true},
+    "story_pattern": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["step", "name", "function"],
+        "properties": {
+          "step": {"type": "integer", "minimum": 1},
+          "name": {"type": "string"},
+          "function": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "semantic_visual_map": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["concept", "visual_encoding", "encoding_type"],
+        "properties": {
+          "concept": {"type": "string"},
+          "visual_encoding": {"type": "string"},
+          "encoding_type": {"enum": ["literal", "diagrammatic", "symbolic", "metaphorical", "diagrammatic_symbolic", "unknown"]},
+          "literal_truth": {},
+          "source_or_evidence": {"type": ["string", "null"]},
+          "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
+        },
+        "additionalProperties": true
+      }
+    },
+    "story_beats": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["beat_id", "start_s", "end_s", "function", "visual_description", "viewer_takeaway"],
+        "properties": {
+          "beat_id": {"type": "string"},
+          "start_s": {"type": "number", "minimum": 0},
+          "end_s": {"type": "number", "exclusiveMinimum": 0},
+          "timing_is_approximate": {"type": "boolean"},
+          "function": {"type": "string"},
+          "visual_description": {"type": "string"},
+          "subjects": {"type": "array", "items": {"type": "string"}},
+          "camera": {"$ref": "#/$defs/camera"},
+          "motion": {"type": "array", "items": {"type": "string"}},
+          "on_screen_text": {"type": "array", "items": {"type": "string"}},
+          "viewer_takeaway": {"type": "string"},
+          "continuity_anchor": {"type": ["string", "null"]},
+          "factuality": {"type": ["string", "null"]},
+          "audio_event_ids": {"type": "array", "items": {"type": "string"}},
+          "shot_ids": {"type": "array", "items": {"type": "string"}}
+        },
+        "additionalProperties": true
+      }
+    },
+    "shots": {"type": "array", "items": {"$ref": "#/$defs/shot"}},
+    "assets": {"type": "array", "items": {"$ref": "#/$defs/asset"}},
+    "motion_events": {"type": "array", "items": {"$ref": "#/$defs/motion"}},
+    "edit_events": {"type": "array", "items": {"$ref": "#/$defs/edit"}},
+    "audio_events": {"type": "array", "items": {"$ref": "#/$defs/audio"}},
+    "quality_observations": {
+      "type": "object",
+      "properties": {
+        "strengths": {"type": "array", "items": {"type": "string"}},
+        "improvements": {"type": "array", "items": {"type": "string"}},
+        "do_not_learn_as_fact": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "learning_rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "rule", "condition", "action", "exception"],
+        "properties": {
+          "id": {"type": "string"},
+          "rule": {"type": "string"},
+          "condition": {"type": "string"},
+          "action": {"type": "string"},
+          "exception": {"type": "string"},
+          "evidence": {"type": ["string", "null"]},
+          "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
+        },
+        "additionalProperties": true
+      }
+    },
+    "training_use": {"type": "object", "additionalProperties": true}
+  },
+  "$defs": {
+    "camera": {
+      "type": "object",
+      "properties": {
+        "shot_scale": {"type": ["string", "null"]},
+        "angle": {"type": ["string", "null"]},
+        "movement": {"type": ["string", "null"]},
+        "direction": {"type": ["string", "null"]},
+        "speed": {"type": ["string", "number", "null"]},
+        "lens_mm": {"type": ["number", "null"]},
+        "stability": {"type": ["string", "null"]},
+        "composition": {"type": ["string", "null"]},
+        "confidence": {"type": ["string", "number", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "shot": {
+      "type": "object",
+      "required": ["shot_id", "start_frame", "end_frame_exclusive", "beat_id", "description"],
+      "properties": {
+        "shot_id": {"type": "string"},
+        "start_frame": {"type": "integer", "minimum": 0},
+        "end_frame_exclusive": {"type": "integer", "minimum": 1},
+        "beat_id": {"type": "string"},
+        "scene_id": {"type": ["string", "null"]},
+        "description": {"type": "string"},
+        "camera": {"$ref": "#/$defs/camera"},
+        "focal_subject_ids": {"type": "array", "items": {"type": "string"}},
+        "transition_in": {"type": ["string", "null"]},
+        "transition_out": {"type": ["string", "null"]},
+        "purpose": {"type": ["string", "null"]},
+        "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
+      },
+      "additionalProperties": true
+    },
+    "asset": {
+      "type": "object",
+      "required": ["asset_id", "canonical_name", "semantic_role"],
+      "properties": {
+        "asset_id": {"type": "string"},
+        "canonical_name": {"type": "string"},
+        "semantic_role": {"enum": ["literal_object", "diagram", "metaphor", "ui", "icon", "environment", "character", "unknown"]},
+        "appearance": {"type": ["string", "null"]},
+        "material": {"type": ["string", "null"]},
+        "colour": {"type": ["string", "null"]},
+        "scale_or_proportion_constraints": {"type": ["string", "null"]},
+        "continuity_constraints": {"type": "array", "items": {"type": "string"}},
+        "source_or_reference": {"type": ["string", "null"]},
+        "factuality": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "motion": {
+      "type": "object",
+      "required": ["motion_id", "target_asset_id", "action_verb", "start_s", "end_s"],
+      "properties": {
+        "motion_id": {"type": "string"},
+        "target_asset_id": {"type": "string"},
+        "action_verb": {"type": "string"},
+        "start_s": {"type": "number", "minimum": 0},
+        "end_s": {"type": "number", "exclusiveMinimum": 0},
+        "initial_state": {"type": ["string", "null"]},
+        "final_state": {"type": ["string", "null"]},
+        "path_or_direction": {"type": ["string", "null"]},
+        "easing": {"type": ["string", "null"]},
+        "trigger": {"type": ["string", "null"]},
+        "semantic_purpose": {"type": ["string", "null"]},
+        "physics_type": {"enum": ["physical", "diagrammatic", "ui", "symbolic", "decorative", "unknown"]}
+      },
+      "additionalProperties": true
+    },
+    "edit": {
+      "type": "object",
+      "required": ["edit_id", "time_s", "edit_type", "motivation"],
+      "properties": {
+        "edit_id": {"type": "string"},
+        "time_s": {"type": "number", "minimum": 0},
+        "edit_type": {"enum": ["cut", "fade", "dissolve", "match_cut", "camera_reframe", "graphic_transition", "time_jump", "unknown"]},
+        "motivation": {"type": "string"},
+        "incoming_shot_id": {"type": ["string", "null"]},
+        "outgoing_shot_id": {"type": ["string", "null"]},
+        "rhythm_note": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "audio": {
+      "type": "object",
+      "required": ["audio_event_id", "start_s", "end_s", "event_type", "transcription_status"],
+      "properties": {
+        "audio_event_id": {"type": "string"},
+        "start_s": {"type": "number", "minimum": 0},
+        "end_s": {"type": "number", "exclusiveMinimum": 0},
+        "event_type": {"enum": ["narration", "dialogue", "music", "ambience", "sfx", "silence", "unknown"]},
+        "transcript": {"type": ["string", "null"]},
+        "speaker_id": {"type": ["string", "null"]},
+        "delivery": {"type": ["string", "null"]},
+        "music_or_sfx_description": {"type": ["string", "null"]},
+        "transcription_status": {"enum": ["verified", "machine_draft", "not_transcribed", "not_applicable"]},
+        "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

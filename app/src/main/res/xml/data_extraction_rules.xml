@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-data>
+        <exclude domain=".*" pattern=".*" />
+    </cloud-data>
+    <device-data>
+        <exclude domain=".*" pattern=".*" />
+    </device-data>
+</data-extraction-rules>

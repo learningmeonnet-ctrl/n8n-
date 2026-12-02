@@ -1,0 +1,92 @@
+[
+  {
+    "task_id": "RIO-REF-T01",
+    "task_type": "intent_inference",
+    "input": "Analyse the supplied reference clip and state its likely genre, audience, and primary communication goal.",
+    "expected_answer": "A short-form stylized 3D product/workflow promotion aimed at creators or people interested in AI-assisted content production. It presents a connected workflow for creating, planning, distributing, and measuring short-form content.",
+    "evidence": ["persistent stylized machine", "skill/connector/prompt modules", "social platform phone panels", "weekly schedule board", "analytics dashboard"],
+    "confidence": "high",
+    "guardrail": "Describe the intent as inferred from the imagery; do not assert the underlying software actually performs every depicted operation."
+  },
+  {
+    "task_id": "RIO-REF-T02",
+    "task_type": "narrative_decomposition",
+    "input": "Break the reference into its major story beats and explain the job of each beat.",
+    "expected_answer": "Anchor the machine; reveal its inner capabilities; connect external platforms; discover a topic; organize ideas into a weekly plan; show a publishing schedule; show distribution and rising metrics; show multiple outputs; imply a time jump; present a profile/dashboard; close on the brand handle.",
+    "evidence": ["approximate time-coded story-beat map in the reference annotation"],
+    "confidence": "high",
+    "guardrail": "Do not report these story beats as exact cut boundaries."
+  },
+  {
+    "task_id": "RIO-REF-T03",
+    "task_type": "camera_and_composition_analysis",
+    "input": "Describe the camera grammar used in the reference.",
+    "expected_answer": "A product-focused grammar built from an opening establishing view, three-quarter hero angles, push-ins and close-ups for internal details, oblique reframing/tracking across boards and timelines, then a push toward the final phone dashboard. The main machine remains the visual anchor.",
+    "evidence": ["sampled frames from 0s through 70s"],
+    "confidence": "medium",
+    "guardrail": "Do not invent lens focal lengths or exact camera coordinates from rendered frames."
+  },
+  {
+    "task_id": "RIO-REF-T04",
+    "task_type": "semantic_visual_mapping",
+    "input": "Identify how abstract workflow concepts are translated into visible objects.",
+    "expected_answer": "Skill becomes an input card; connectors become a port/plug and platform icons; prompt becomes a written card; trend search becomes a topic board and magnifier; planning becomes a weekday rail/calendar; publishing becomes phone screens; analytics becomes counters and growing bars.",
+    "evidence": ["visible labels and repeated module/card/phone imagery"],
+    "confidence": "high",
+    "guardrail": "Label these as symbolic or diagrammatic encodings, not literal product internals."
+  },
+  {
+    "task_id": "RIO-REF-T05",
+    "task_type": "motion_semantics",
+    "input": "Explain the semantic purpose of the major animations.",
+    "expected_answer": "The lid opens to reveal capability; gears and a glowing core suggest an internal process; cards rise to reveal inputs/features; the plug signifies connection; signal rings signify distribution; the magnifier signifies selection; cards align to weekdays to signify planning; bars grow to signify performance; a clock/time-of-day shift signifies elapsed time.",
+    "evidence": ["visual state changes across the story beats"],
+    "confidence": "medium",
+    "guardrail": "Every generated motion should have a reason and state change. Avoid decorative movement that does not clarify the narration."
+  },
+  {
+    "task_id": "RIO-REF-T06",
+    "task_type": "editing_and_pacing_critique",
+    "input": "Identify the strongest editing/storytelling choices and one opening improvement.",
+    "expected_answer": "The strongest choice is maintaining one recognizable anchor while revealing connected modules. The progression from discovery to schedule to outputs to dashboard makes the workflow easy to follow. Improve the opening by stating the central promise within the first 1–2 seconds rather than relying only on curiosity about the machine.",
+    "evidence": ["opening 0–5s", "machine persists across subsequent beats", "final dashboard and handle"],
+    "confidence": "medium",
+    "guardrail": "Do not assume one pacing formula is suitable for every genre or target duration."
+  },
+  {
+    "task_id": "RIO-REF-T07",
+    "task_type": "truth_and_claim_validation",
+    "input": "Can RIO reuse the displayed view and follower counts as evidence of real results?",
+    "expected_answer": "No. The clip shows animated promotional counters, including a dashboard claiming approximately 15 million views and 50 thousand new followers. The video alone does not verify the figures, their source, or causal attribution. RIO must use verified analytics or mark numbers as illustrative.",
+    "evidence": ["dashboard shown around 64–70 seconds", "platform counter animations around 44–52 seconds"],
+    "confidence": "high",
+    "guardrail": "Never convert an on-screen promotional graphic into an independently verified fact."
+  },
+  {
+    "task_id": "RIO-REF-T08",
+    "task_type": "mobile_typography_qa",
+    "input": "What text-design issue should RIO watch for when reproducing this approach?",
+    "expected_answer": "The large lower captions are more readable than the small labels and phone UI. Essential information should be enlarged, kept within safe zones, contrasted against the background, and held long enough to read on a phone.",
+    "evidence": ["small text within phone panels and boards", "large lower captions"],
+    "confidence": "high",
+    "guardrail": "Tiny UI can be decorative, but essential facts must not depend on unreadable micro-text."
+  },
+  {
+    "task_id": "RIO-REF-T09",
+    "task_type": "style_transfer_without_story_copying",
+    "input": "Transfer the underlying structure to a video explaining how a car engine works, without copying this video's machine metaphor.",
+    "expected_answer": "Use the real engine as the anchor. Introduce the engine in context, reveal the cylinder/piston/valve system, trace intake-compression-combustion-exhaust in causal order, use close-ups and cutaways to explain each stage, synchronize motion with narration, then pull back to show how the cycles combine into engine output. End with an accurate summary rather than fabricated performance numbers.",
+    "evidence": ["transferable anchor/reveal/sequence/proof logic, not the original props"],
+    "confidence": "high",
+    "guardrail": "Use physically accurate engine geometry and timing; do not transplant unrelated props, colours, or claims from the source video."
+  },
+  {
+    "task_id": "RIO-REF-T10",
+    "task_type": "audio_annotation_integrity",
+    "input": "What can be stated about the audio from this analysis?",
+    "expected_answer": "The file contains a stereo AAC audio stream at 44.1 kHz. A full narration transcript and subjective assessment of voice, music, effects, balance, and sound quality are not available in this annotation and must remain marked as unreviewed.",
+    "evidence": ["container-level media metadata"],
+    "confidence": "high",
+    "guardrail": "Do not fabricate dialogue, music genre, voice characteristics, or audio ratings without listening/transcription."
+  }
+]

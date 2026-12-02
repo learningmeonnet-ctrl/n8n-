@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">RIO Studio</string>
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string name="produce_film">Produce Film</string>
+    <string name="projects">Projects</string>
+    <string name="library">Library</string>
+    <string name="performance">Performance</string>
+    <string name="settings">Settings</string>
+    <string name="knowledge_skills">Knowledge &amp; Skills</string>
+    <string name="import_knowledge">Import Knowledge</string>
+    <string name="render_centre">Render Centre</string>
+    <string name="studio_home">Studio Home</string>
+    <string name="new_production">New Production</string>
+    <string name="director_workspace">Director Workspace</string>
+    <string name="preview_edit">Preview / Edit</string>
+    <string name="project_history">Project History</string>
+    <string name="telemetry_network">Network</string>
+    <string name="telemetry_cpu">CPU</string>
+    <string name="telemetry_ram">RAM</string>
+    <string name="status_offline">Offline</string>
+    <string name="status_connected">Connected</string>
+    <string name="status_reconnecting">Reconnecting</string>
+    <string name="metered">Metered</string>
+    <string name="unknown">Unknown</string>
+    <string name="not_available">N/A</string>
+    <string name="render_queue">Render Queue</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="cancel">Cancel</string>
+</resources>
