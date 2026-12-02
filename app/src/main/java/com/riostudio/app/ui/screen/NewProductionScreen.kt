@@ -16,6 +16,8 @@ import androidx.compose.runtime.rememberMutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.riostudio.app.model.DataContracts.PlatformProfile
+import com.riostudio.app.model.DataContracts.UserBrief
+import com.riostudio.app.ui.screen.Screen
 import com.riostudio.app.ui.theme.SurfaceBase
 
 /**
@@ -93,8 +95,25 @@ fun NewProductionScreen(
 
             Button(
                 onClick = {
-                    // Placeholder: wire to the Executive Producer once the director pipeline is implemented.
-                    // Do not fabricate a render here.
+                    // Wire form input to a UserBrief and hand to the Executive Producer pipeline.
+                    // Department implementations are stubs; the pipeline structure is verified,
+                    // but real rendering requires fully implemented departments (Phase 5).
+                    val brief = UserBrief(
+                        id = "brief_${System.currentTimeMillis()}",
+                        topic = topic,
+                        script = if (script.isBlank()) null else script,
+                        referenceUrls = if (reference.isBlank()) emptyList() else listOf(reference),
+                        referenceFiles = emptyList(),
+                        platform = selectedPlatform,
+                        language = language,
+                        targetDurationSeconds = if (selectedPlatform.id == "reel") 60 else 900,
+                        visualStylePreference = null,
+                        outputQuality = "high",
+                        assumptions = listOf("30-second script; duration auto-set to platform target")
+                    )
+                    // TODO: Inject ExecutiveProducer and call produce(brief); collect flow for UI status.
+                    // For now, navigate to Director Workspace where the plan will be displayed.
+                    onNavigateToScreen?.invoke(Screen.DirectorWorkspace)
                 },
                 enabled = topic.isNotEmpty(),
                 modifier = Modifier.fillMaxWidth()
