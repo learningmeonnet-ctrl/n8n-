@@ -39,7 +39,8 @@ object RioNavGraph {
     @Composable
     fun RioNavHost(
         modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier,
-        onNavigateToScreen: ((Screen) -> Unit)? = null
+        onNavigateToScreen: ((Screen) -> Unit)? = null,
+        onImportFiles: (() -> Unit)? = null
     ) {
         val navController = rememberNavController()
 
@@ -56,7 +57,9 @@ object RioNavGraph {
             composable(Library) { LibraryScreen(onNavigateToScreen = onNavigateToScreen) }
             composable(Performance) { PerformanceScreen(onNavigateToScreen = onNavigateToScreen) }
             composable(Settings) { SettingsScreen(onNavigateToScreen = onNavigateToScreen) }
-            composable(KnowledgeSkills) { KnowledgeSkillsScreen(onNavigateToScreen = onNavigateToScreen) }
+            composable(KnowledgeSkills) {
+                KnowledgeSkillsScreen(onImportFiles = onImportFiles, onNavigateToScreen = onNavigateToScreen)
+            }
             composable(ProjectHistory) { ProjectHistoryScreen(onNavigateToScreen = onNavigateToScreen) }
         }
     }
