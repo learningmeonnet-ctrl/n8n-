@@ -72,7 +72,7 @@ class ExecutiveProducer(
 
         var iterations = 0
 
-        fun <In, Out> runDept(dept: Department<In, Out>, input: In, st: ProductionStage): Out? {
+        private suspend fun <In, Out> runDept(dept: Department<In, Out>, input: In, st: ProductionStage): Out? {
             stage = st
             send(ProductionEvent.StageChanged(st, ProductionStatus.RUNNING))
             var out: Out? = null

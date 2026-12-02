@@ -68,7 +68,7 @@ object FileId {
         )
     }
 
-    private fun isPng(b: ByteArray) = b.size >= 8 && b[0] == 0x8f.toByte() && b[1] == 0x50.toByte()
+    private fun isPng(b: ByteArray) = b.size >= 8 && b[0] == 0x89.toByte() && b[1] == 0x50.toByte()
         && b[2] == 0x4e.toByte() && b[3] == 0x47.toByte()
     private fun isJpeg(b: ByteArray) = b.size >= 3 && b[0] == 0xff.toByte() && b[1] == 0xd8.toByte() && b[2] == 0xff.toByte()
     private fun isWebp(b: ByteArray) = b.size >= 12 && b[0] == 0x52.toByte() && b[1] == 0x49.toByte()

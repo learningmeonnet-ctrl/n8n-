@@ -29,8 +29,8 @@ fun CompactTelemetryIndicator(
     expanded: Boolean = false
 ) {
     val manager: TelemetryManager = remember { TelemetryManager.get(RioApplication.instance.applicationContext) }
-    // TelemetryManager currently exposes a synchronous snapshot; expose via a StateFlow for Compose.
-    val sample by telemetryStateFlow(manager).collectAsState()
+    // TelemetryManager exposes a live StateFlow; the UI collects it via collectAsState.
+    val sample by manager.stateFlow.collectAsState()
 
     Row(
         modifier = modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
@@ -140,22 +140,4 @@ private fun formatBytes(bytes: Long): String = if (bytes < 0) "—" else {
     val kb = bytes / 1024
     val mb = kb / 1024
     if (mb > 0) "${mb} MB" else "${kb} KB"
-}
-
-/**
- * Bridges TelemetryManager's synchronous snapshot into a Compose StateFlow so the UI
- * recomposes on each sample without polling on the main thread.
- */
-private fun telemetryStateFlow(manager: TelemetryManager): StateFlow<TelemetrySample> = object : StateFlow<TelemetrySample>() {
-    override val value: TelemetrySample
-        get() = manager.currentSample()
-    override fun collect(collector: kotlinx.coroutines.flow.FlowCollector<TelemetrySample>) {
-        // Sample-driven refresh: the manager's background loop updates latest; we re-emit on a timer.
-        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Main).launch {
-            while (true) {
-                kotlinx.coroutines.delay(2000)
-                collector.emit(manager.currentSample())
-            }
-        }
-    }
 }

@@ -50,7 +50,7 @@ private val DarkColorScheme = ColorScheme(
     onErrorContainer = Color(0xFFE5534B)
 )
 
-private val LightColorScheme = dynamicLightColorScheme(isSystemInDarkTheme())
+private val LightColorScheme = dynamicLightColorScheme()
 
 @Composable
 fun RIOTheme(

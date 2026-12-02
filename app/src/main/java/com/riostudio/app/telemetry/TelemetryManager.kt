@@ -13,7 +13,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlin.math.roundToInt
 import kotlin.concurrent.thread
 
@@ -36,13 +37,16 @@ object TelemetryManager {
 
     private val listener = TelemetryListener()
 
-    // Last sample (read from any thread; mutated only on the sampler coroutine).
-    @Volatile private var latest: TelemetrySample = TelemetrySample.unknown()
+    /// Live state flow that the UI collects via [collectAsState].
+    private val _stateFlow = MutableStateFlow(TelemetrySample.unknown())
+    val stateFlow: StateFlow<TelemetrySample> = _stateFlow
 
     // CPU delta state for computing usage % over elapsed wall-clock time.
-    private var lastCpuTotal: Long = -1
-    private var lastCpuApp: Long = -1
-    private var lastCpuTimeNs: Long = -1
+    // Separate trackers for device-wide and app-process readings so they don't corrupt each other.
+    private var lastDeviceCpuTotal: Long = -1
+    private var lastDeviceCpuTimeNs: Long = -1
+    private var lastAppCpuTotal: Long = -1
+    private var lastAppCpuTimeNs: Long = -1
 
     fun init(context: Context, lifecycleOwner: LifecycleOwner = ProcessLifecycleOwner.get()) {
         this.context = context.applicationContext
@@ -88,9 +92,9 @@ object TelemetryManager {
     private suspend fun sampleLoop() {
         while (isActive) {
             try {
-                latest = takeSample()
+                _stateFlow.value = takeSample()
             } catch (e: Exception) {
-                latest = TelemetrySample.unknown().copy(error = e.message)
+                _stateFlow.value = TelemetrySample.unknown().copy(error = e.message)
             }
             val delayMs = if (_visible.get()) 2000L else 10000L
             kotlinx.coroutines.delay(delayMs)
@@ -98,7 +102,7 @@ object TelemetryManager {
     }
 
     /** Current snapshot. Callers observe via [stateFlow] in UI; this synchronous getter is for diagnostics. */
-    fun currentSample(): TelemetrySample = latest
+    fun currentSample(): TelemetrySample = _stateFlow.value
 
     private suspend fun takeSample(): TelemetrySample {
         val now = System.currentTimeMillis()
@@ -136,19 +140,18 @@ object TelemetryManager {
 
     private fun readDeviceCpuDelta(): Float {
         val stats = readProcStat() ?: return -1f
-        val (total, appTotal, timeNs) = stats
-        if (lastCpuTotal < 0 || lastCpuTimeNs < 0) {
-            lastCpuTotal = total
-            lastCpuApp = appTotal
-            lastCpuTimeNs = timeNs
+        val (total, _, timeNs) = stats
+        if (lastDeviceCpuTotal < 0 || lastDeviceCpuTimeNs < 0) {
+            lastDeviceCpuTotal = total
+            lastDeviceCpuTimeNs = timeNs
             return -1f // first read, no delta yet
         }
-        val elapsedNs = timeNs - lastCpuTimeNs
+        val elapsedNs = timeNs - lastDeviceCpuTimeNs
         if (elapsedNs <= 0) return -1f
-        val used = (total - lastCpuTotal).coerceAtLeast(0)
+        val used = (total - lastDeviceCpuTotal).coerceAtLeast(0)
         val pct = (used.toDouble() / elapsedNs * 100.0).coerceIn(0.0, 100.0)
-        lastCpuTotal = total
-        lastCpuTimeNs = timeNs
+        lastDeviceCpuTotal = total
+        lastDeviceCpuTimeNs = timeNs
         return pct.toFloat()
     }
 
@@ -164,19 +167,19 @@ object TelemetryManager {
         val cstime = parts[parts.size - 11].toLong()
         val appTotal = utime + stime + cutime + cstime
         val timeNs = System.nanoTime()
-        if (lastCpuApp < 0 || lastCpuTimeNs < 0) {
-            lastCpuApp = appTotal
-            lastCpuTimeNs = timeNs
+        if (lastAppCpuTotal < 0 || lastAppCpuTimeNs < 0) {
+            lastAppCpuTotal = appTotal
+            lastAppCpuTimeNs = timeNs
             return -1f
         }
-        val elapsedNs = timeNs - lastCpuTimeNs
+        val elapsedNs = timeNs - lastAppCpuTimeNs
         if (elapsedNs <= 0) return -1f
         val ticksPerSec = 100L // Linux USER_HZ default; could be read via sysconf.
-        val usedSeconds = (appTotal - lastCpuApp).coerceAtLeast(0).toDouble() / ticksPerSec
+        val usedSeconds = (appTotal - lastAppCpuTotal).coerceAtLeast(0).toDouble() / ticksPerSec
         val elapsedSeconds = elapsedNs.toDouble() / 1_000_000_000.0
         val pct = (usedSeconds / elapsedSeconds * 100.0).coerceIn(0.0, 100.0)
-        lastCpuApp = appTotal
-        lastCpuTimeNs = timeNs
+        lastAppCpuTotal = appTotal
+        lastAppCpuTimeNs = timeNs
         return pct.toFloat()
     }
 

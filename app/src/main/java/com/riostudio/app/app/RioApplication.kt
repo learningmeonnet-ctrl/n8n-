@@ -18,5 +18,5 @@ class RioApplication : Application() {
         TelemetryManager.get(this)
     }
 
-    fun applicationContext(): Context = applicationContext
+    fun applicationContext(): Context = this.applicationContext
 }
