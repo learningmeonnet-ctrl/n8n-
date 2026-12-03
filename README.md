@@ -10,7 +10,7 @@ Autonomous AI film-production studio for Android. Built for the POCO X6 Pro (12 
 - Director orchestration pipeline (Executive Producer finite-state machine + 15 department contracts)
 - Knowledge & Skills import system (Sharesheet + Storage Access Framework, content-based file ID, safe archive extraction, Room registry, skill manifest, plugin quarantine)
 - Reference Training Pack (validated) at `imports/reference-training/`
-- Retention Planner import contract (pending real source) at `imports/retention-planner/`
+- Retention Planner import contract + real source at `imports/retention-planner/rio_retention_planner.json`
 - Versioned domain pack registry + starter packs at `domain_packs/`
 - Genuine network/CPU/RAM telemetry indicator
 - HyperFrames + FFmpeg render engine interface + adapter contract

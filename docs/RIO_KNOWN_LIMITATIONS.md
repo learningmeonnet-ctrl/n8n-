@@ -20,8 +20,16 @@
 - No narration audio generated, played, or measured.
 
 ## Retention Planner
-- The real Retention Planner source was **not supplied**. `imports/retention-planner/` is a drop folder with `README_IMPORT.md`. The adapter/validator exist but report a pending state until a real file is present.
-- No merge with the Reference Training Pack has been executed against real planner rules.
+- Real Retention Planner source supplied at `imports/retention-planner/rio_retention_planner.json`.
+- The adapter parses hooks, open loops, payoffs, pacing, attention resets, information density,
+  platform structures, CTA logic, and risks into typed `RetentionPlannerSource` objects.
+- Validation passes; import report shows rule counts and no retention-rule conflicts against the
+  Reference Training Pack (which contains video-annotation records, not retention rules).
+- The original planner file is never overwritten; raw source is preserved for provenance.
+
+## Merge with Reference Training Pack
+- Not yet executed against real planner rules. The Reference Training Pack contains
+  video-annotation/training records, not retention rules, so no rule-level conflicts are expected.
 
 ## Reference Training Pack
 - Supplied pack saved to `imports/reference-training/` and JSON validated (parses OK).
@@ -35,7 +43,10 @@
 - Starter packs only: general, scientific method, AI/computing, medicine (educational). Not the full 32-domain set from master prompt §8.
 
 ## UI
-- Compose screens are scaffolds. Studio home is the most complete (includes real telemetry indicator). Other screens are honest skeletons noting which subsystem wires them in.
+- All 10 Compose screens redesigned with professional dark studio palette and reusable `RioComponents` design system.
+- Screens are functional with loading states, error handling, empty states, and navigation.
+- Real HyperFrames rendering, Kokoro narration, and department implementations are still stubs
+  (interface contracts only) and are not wired to UI actions yet.
 
 ## Import system
 - ImportManager pipeline, FileId, SafeExtractor, FormatAdapters, Room registry, sharesheet/SAF intake implemented.

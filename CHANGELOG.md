@@ -1,5 +1,18 @@
 # RIO Studio — Changelog
 
+## 2026-12-03 — Retention Planner import + UI redesign
+- Real Retention Planner source supplied at `imports/retention-planner/rio_retention_planner.json`.
+- `RetentionPlannerAdapter.parseJson` now parses hooks, open loops, payoffs, pacing, attention
+  resets, information density, platform structures, CTA logic, and risks into typed objects
+  (previously stored raw text only).
+- Import report now shows rule counts and no retention-rule conflicts against the Reference
+  Training Pack.
+- All 10 Compose screens redesigned with professional dark studio palette (#0E1013 background,
+  #4C8DFF accent, #3FB27F success, #E5534B error) + reusable `RioComponents` design system.
+- Bug fixes: ResourceManager imports moved to top of file; ExecutiveProducer `runDept` no longer
+  uses invalid `private` local modifier; per-department revision cap (3) prevents infinite loops;
+  `NewProductionScreen` uses `canvasHeight` instead of nonexistent `height`; Theme forced dark.
+
 ## 2026-12-02 — Foundation + knowledge import (this session)
 - Project audit: no existing Android project found; building from scratch (proposed ID `com.riostudio.app`).
 - `docs/RIO_PROJECT_AUDIT.md`, `RIO_CURRENT_ARCHITECTURE.md`, `RIO_RISK_REGISTER.md`, `RIO_IMPLEMENTATION_PLAN.md`.

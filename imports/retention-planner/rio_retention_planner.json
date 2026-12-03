@@ -1,0 +1,190 @@
+{
+  "plannerVersion": "1.0.0",
+  "plannerName": "RIO Retention Planner — Film Production",
+  "description": "Retention rules and timing guidance for autonomous film production on YouTube (16:9) and Reels (9:16).",
+  "sourceField": "rio_retention_planner_v1",
+  "confidence": 0.95,
+
+  "hooks": [
+    {
+      "id": "hook_001",
+      "type": "promise",
+      "description": "Promise a specific, valuable outcome within the first 5 seconds.",
+      "placementSeconds": 0.0,
+      "sourceField": "opening_promise",
+      "confidence": 0.9
+    },
+    {
+      "id": "hook_002",
+      "type": "question",
+      "description": "Open a curiosity gap that the viewer wants resolved.",
+      "placementSeconds": 3.0,
+      "sourceField": "opening_question",
+      "confidence": 0.88
+    },
+    {
+      "id": "hook_003",
+      "type": "visual",
+      "description": "Show a compelling visual or motion in the first 2 seconds to stop the scroll.",
+      "placementSeconds": 1.0,
+      "sourceField": "visual_stop",
+      "confidence": 0.92
+    },
+    {
+      "id": "hook_004",
+      "type": "statement",
+      "description": "Make a bold, counter-intuitive statement that challenges assumptions.",
+      "placementSeconds": 5.0,
+      "sourceField": "bold_statement",
+      "confidence": 0.85
+    }
+  ],
+
+  "openLoops": [
+    {
+      "id": "loop_001",
+      "question": "What is the one mistake that ruins most videos in this topic?",
+      "openedAtSeconds": 8.0,
+      "closedAtSeconds": 45.0,
+      "sourceField": "curiosity_loop_main",
+      "confidence": 0.87
+    },
+    {
+      "id": "loop_002",
+      "question": "How does the final result compare to the common approach?",
+      "openedAtSeconds": 20.0,
+      "closedAtSeconds": 120.0,
+      "sourceField": "comparison_loop",
+      "confidence": 0.83
+    },
+    {
+      "id": "loop_003",
+      "question": "What hidden factor determines success or failure?",
+      "openedAtSeconds": 55.0,
+      "closedAtSeconds": 180.0,
+      "sourceField": "hidden_factor_loop",
+      "confidence": 0.8
+    }
+  ],
+
+  "payoffs": [
+    {
+      "id": "payoff_001",
+      "trigger": "hook_resolution",
+      "placementSeconds": 45.0,
+      "description": "Resolve the opening curiosity loop with a concrete, demonstrated answer.",
+      "sourceField": "main_payoff",
+      "confidence": 0.9
+    },
+    {
+      "id": "payoff_002",
+      "trigger": "mid_point_reveal",
+      "placementSeconds": 120.0,
+      "description": "Reveal the comparison between common approach and recommended method.",
+      "sourceField": "mid_payoff",
+      "confidence": 0.88
+    },
+    {
+      "id": "payoff_003",
+      "trigger": "final_answer",
+      "placementSeconds": 180.0,
+      "description": "Deliver the hidden factor and actionable takeaway.",
+      "sourceField": "final_payoff",
+      "confidence": 0.92
+    }
+  ],
+
+  "pacing": {
+    "shotDurationRangeSeconds": "2.0-6.0",
+    "rhythm": "alternating",
+    "patternVariation": "every 15-20 seconds",
+    "sourceField": "shot_pacing_guide"
+  },
+
+  "attentionResets": [
+    {
+      "id": "reset_001",
+      "method": "pattern_interrupt",
+      "placementSeconds": 30.0,
+      "sourceField": "pattern_interrupt_1",
+      "confidence": 0.85
+    },
+    {
+      "id": "reset_002",
+      "method": "tone_shift",
+      "placementSeconds": 90.0,
+      "sourceField": "tone_shift_1",
+      "confidence": 0.82
+    },
+    {
+      "id": "reset_003",
+      "method": "visual_change",
+      "placementSeconds": 150.0,
+      "sourceField": "visual_change_1",
+      "confidence": 0.84
+    }
+  ],
+
+  "informationDensity": {
+    "targetPerMinute": 12.0,
+    "byPlatform": {
+      "youtube": 10.0,
+      "reel": 14.0
+    },
+    "sourceField": "density_targets"
+  },
+
+  "platformStructures": [
+    {
+      "platform": "youtube",
+      "structure": "hook → problem → evidence → solution → proof → payoff → CTA",
+      "durationSeconds": {"start": 600, "end": 900},
+      "sourceField": "youtube_structure"
+    },
+    {
+      "platform": "reel",
+      "structure": "visual_hook → promise → quick_proof → payoff → CTA",
+      "durationSeconds": {"start": 55, "end": 65},
+      "sourceField": "reel_structure"
+    }
+  ],
+
+  "ctaLogic": {
+    "type": "soft_cta",
+    "placementSeconds": 540.0,
+    "description": "Low-friction call to action placed after the final payoff, before the end screen.",
+    "sourceField": "end_cta",
+    "confidence": 0.86
+  },
+
+  "risks": [
+    {
+      "id": "risk_001",
+      "risk": "Slow opening causes viewer drop-off before the hook lands.",
+      "guidance": "Keep the first 5 seconds under 50 words with motion or a strong visual.",
+      "sourceField": "slow_open_risk",
+      "confidence": 0.9
+    },
+    {
+      "id": "risk_002",
+      "risk": "Information density too high for Reel format causes cognitive overload.",
+      "guidance": "Limit Reels to one core concept with max 3 supporting points.",
+      "sourceField": "reel_density_risk",
+      "confidence": 0.87
+    },
+    {
+      "id": "risk_003",
+      "risk": "Open loop left unresolved creates viewer frustration.",
+      "guidance": "Every opened loop must close before the final CTA.",
+      "sourceField": "unresolved_loop_risk",
+      "confidence": 0.93
+    }
+  ],
+
+  "mergeRules": {
+    "priorityOrder": ["factual_integrity", "platform", "comprehension", "retention", "aesthetic"],
+    "sourceField": "merge_priority"
+  },
+
+  "rawSource": null
+}

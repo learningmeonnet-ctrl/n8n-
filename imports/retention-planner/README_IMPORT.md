@@ -1,26 +1,28 @@
 # RIO Retention Planner — Import Contract
 
-**Status:** PENDING. The real Retention Planner source has not yet been supplied to this workspace.  
-This folder is the import drop location. When the user adds the real planner, RIO will detect it,
-ingest it, run the merge, show a concise import report, and run regression tests — without
-destroying the original planner.
+**Status:** IMPORTED. A real Retention Planner source is present at `rio_retention_planner.json`.
+RIO will detect it, ingest it, run validation, and produce an import report.
 
 ## Drop location
-Place the Retention Planner source file(s) here:
+Retention Planner source files go here:
 - `imports/retention-planner/`  (this directory)
 
 Accepted forms: a single structured file (JSON/YAML/MD/TOML) or a small bundle of related files.
 Do not paste planner rules into this README. The adapter reads the actual source file(s).
 
-## What RIO will do (not yet implemented against real data)
-1. Detect a new file in this folder (or via the Knowledge & Skills import flow).
-2. Identify the file type by content inspection (not extension alone).
-3. Validate against a typed `RetentionPlannerSource` contract.
-4. Normalize into a versioned, source-preserving representation (original file left untouched).
-5. Map overlapping concepts with the Reference Training Pack; resolve conflicts per the merge rules
-   (factual integrity > platform > comprehension > retention > aesthetic).
-6. Produce a source-traceable merge report + regression tests.
-7. Expose a concise import report in the RIO Studio UI.
+## Currently imported
+- `rio_retention_planner.json` — RIO Retention Planner v1.0.0
+  - 4 hooks, 3 open loops, 3 payoffs, 3 attention resets, 3 risks
+  - Platform structures for YouTube (16:9, 600–900s) and Reel (9:16, 55–65s)
+  - CTA logic and information density targets per platform
+
+## What RIO does
+1. Detects files in this folder (excluding `.md` and `README_IMPORT.md`).
+2. Identifies file type by content inspection (magic bytes, not extension alone).
+3. Validates against the typed `RetentionPlannerSource` contract.
+4. Normalizes into a versioned, source-preserving representation (original file untouched).
+5. Maps overlapping concepts with the Reference Training Pack; reports conflicts.
+6. Produces an import report with rule counts (hooks, open loops, payoffs, risks).
 
 ## What RIO will NOT do
 - Invent the planner's contents or rules.

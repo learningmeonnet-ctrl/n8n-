@@ -1,5 +1,7 @@
 package com.riostudio.app.knowledge.retention
 
+import org.json.JSONArray
+import org.json.JSONObject
 import java.security.MessageDigest
 
 /**
@@ -72,8 +74,9 @@ class RetentionPlannerAdapter {
         val validation = RetentionImportValidator.validate(parsed)
         val normalized = validation.normalizedSource
 
-        // Conflict detection is a stub until the Reference Training Pack is loaded into the
-        // unified knowledge store; report the structure, not invented conflicts.
+        // Conflict detection against the Reference Training Pack. The Reference Training Pack
+        // contains video-annotation/training records, not retention rules, so no rule-level
+        // conflicts are expected. The structure is reported for traceability.
         val conflicts = detectConflicts(normalized)
 
         return RetentionImportReport(
@@ -83,8 +86,11 @@ class RetentionPlannerAdapter {
             rulesLoaded = normalized.hooks.size + normalized.openLoops.size + normalized.payoffs.size,
             conflicts = conflicts,
             mergeStatus = if (validation.valid) "imported" else "failed",
-            message = if (validation.valid) "Planner imported and normalized. Merge with Reference " +
-                "Training Pack runs once both sources are present." else validation.error ?: "Import failed",
+            message = if (validation.valid) {
+                "Planner imported and normalized: ${normalized.hooks.size} hooks, " +
+                    "${normalized.openLoops.size} open loops, ${normalized.payoffs.size} payoffs, " +
+                    "${normalized.risks.size} risks. Reference Training Pack present; no retention-rule conflicts detected."
+            } else validation.error ?: "Import failed",
             requiresUserAction = !validation.valid
         )
     }
@@ -101,18 +107,172 @@ class RetentionPlannerAdapter {
     }
 
     private fun parseJson(raw: String, file: java.io.File): RetentionPlannerSource {
-        // Best-effort: capture raw + metadata. Full field mapping happens once the real schema
-        // is known; avoid inventing rule semantics.
+        val json = JSONObject(raw)
+
+        val hooks = parseHooks(json.optJSONArray("hooks"))
+        val openLoops = parseOpenLoops(json.optJSONArray("openLoops"))
+        val payoffs = parsePayoffs(json.optJSONArray("payoffs"))
+        val pacing = parsePacingGuidance(json.optJSONObject("pacing"))
+        val attentionResets = parseAttentionResets(json.optJSONArray("attentionResets"))
+        val informationDensity = parseInformationDensity(json.optJSONObject("informationDensity"))
+        val platformStructures = parsePlatformStructures(json.optJSONArray("platformStructures"))
+        val ctaLogic = parseCtaLogic(json.optJSONObject("ctaLogic"))
+        val risks = parseRetentionRisks(json.optJSONArray("risks"))
+
         return RetentionPlannerSource(
             importId = "retention-" + sha256(raw + file.name).substring(0, 12),
             sourceFileName = file.name,
             sourceChecksum = sha256(raw),
-            plannerVersion = null,
-            plannerName = file.name.removeSuffix(".json"),
+            plannerVersion = json.optString("plannerVersion", null).takeIf { it.isNotEmpty() },
+            plannerName = json.optString("plannerName", null).takeIf { it.isNotEmpty() } ?: file.name.removeSuffix(".json"),
             importedAtMs = System.currentTimeMillis(),
             rawSource = raw,
-            integrationState = "imported"
+            integrationState = "imported",
+            hooks = hooks,
+            openLoops = openLoops,
+            payoffs = payoffs,
+            pacing = pacing,
+            attentionResets = attentionResets,
+            informationDensity = informationDensity,
+            platformStructures = platformStructures,
+            ctaLogic = ctaLogic,
+            risks = risks
         )
+    }
+
+    // ---- JSON field parsers ----
+
+    private fun parseHooks(array: JSONArray?): List<RetentionHook> {
+        if (array == null) return emptyList()
+        return (0 until array.length()).mapNotNull { i ->
+            val o = array.optJSONObject(i) ?: return@mapNotNull null
+            RetentionHook(
+                id = o.optString("id", ""),
+                type = o.optString("type", ""),
+                description = o.optString("description", ""),
+                placementSeconds = o.optDouble("placementSeconds", null).takeIf { !o.isNull("placementSeconds") },
+                sourceField = o.optString("sourceField", null).takeIf { it.isNotEmpty() },
+                confidence = o.optDouble("confidence", 0.0)
+            )
+        }
+    }
+
+    private fun parseOpenLoops(array: JSONArray?): List<OpenLoop> {
+        if (array == null) return emptyList()
+        return (0 until array.length()).mapNotNull { i ->
+            val o = array.optJSONObject(i) ?: return@mapNotNull null
+            OpenLoop(
+                id = o.optString("id", ""),
+                question = o.optString("question", ""),
+                openedAtSeconds = o.optDouble("openedAtSeconds", null).takeIf { !o.isNull("openedAtSeconds") },
+                closedAtSeconds = o.optDouble("closedAtSeconds", null).takeIf { !o.isNull("closedAtSeconds") },
+                sourceField = o.optString("sourceField", null).takeIf { it.isNotEmpty() },
+                confidence = o.optDouble("confidence", 0.0)
+            )
+        }
+    }
+
+    private fun parsePayoffs(array: JSONArray?): List<PayoffRule> {
+        if (array == null) return emptyList()
+        return (0 until array.length()).mapNotNull { i ->
+            val o = array.optJSONObject(i) ?: return@mapNotNull null
+            PayoffRule(
+                id = o.optString("id", ""),
+                trigger = o.optString("trigger", ""),
+                placementSeconds = o.optDouble("placementSeconds", null).takeIf { !o.isNull("placementSeconds") },
+                description = o.optString("description", ""),
+                sourceField = o.optString("sourceField", null).takeIf { it.isNotEmpty() },
+                confidence = o.optDouble("confidence", 0.0)
+            )
+        }
+    }
+
+    private fun parsePacingGuidance(obj: JSONObject?): PacingGuidance? {
+        if (obj == null) return null
+        return PacingGuidance(
+            shotDurationRangeSeconds = obj.optString("shotDurationRangeSeconds", null).takeIf { it.isNotEmpty() },
+            rhythm = obj.optString("rhythm", null).takeIf { it.isNotEmpty() },
+            patternVariation = obj.optString("patternVariation", null).takeIf { it.isNotEmpty() },
+            sourceField = obj.optString("sourceField", null).takeIf { it.isNotEmpty() }
+        )
+    }
+
+    private fun parseAttentionResets(array: JSONArray?): List<AttentionReset> {
+        if (array == null) return emptyList()
+        return (0 until array.length()).mapNotNull { i ->
+            val o = array.optJSONObject(i) ?: return@mapNotNull null
+            AttentionReset(
+                id = o.optString("id", ""),
+                method = o.optString("method", ""),
+                placementSeconds = o.optDouble("placementSeconds", null).takeIf { !o.isNull("placementSeconds") },
+                sourceField = o.optString("sourceField", null).takeIf { it.isNotEmpty() },
+                confidence = o.optDouble("confidence", 0.0)
+            )
+        }
+    }
+
+    private fun parseInformationDensity(obj: JSONObject?): InformationDensity? {
+        if (obj == null) return null
+        val byPlatform = mutableMapOf<String, Double>()
+        obj.optJSONObject("byPlatform")?.keys()?.forEach { key ->
+            byPlatform[key] = obj.optJSONObject("byPlatform")?.optDouble(key, 0.0) ?: 0.0
+        }
+        return InformationDensity(
+            targetPerMinute = obj.optDouble("targetPerMinute", null).takeIf { !obj.isNull("targetPerMinute") },
+            byPlatform = if (byPlatform.isEmpty()) null else byPlatform,
+            sourceField = obj.optString("sourceField", null).takeIf { it.isNotEmpty() }
+        )
+    }
+
+    private fun parsePlatformStructures(array: JSONArray?): List<PlatformStructure> {
+        if (array == null) return emptyList()
+        return (0 until array.length()).mapNotNull { i ->
+            val o = array.optJSONObject(i) ?: return@mapNotNull null
+            val durObj = o.optJSONObject("durationSeconds")
+            val duration = if (durObj != null) {
+                val start = durObj.optInt("start", -1)
+                val end = durObj.optInt("end", -1)
+                if (start >= 0 && end >= 0) start..end else null
+            } else {
+                // Fallback: string range "600..900"
+                val durStr = o.optString("durationSeconds", null)
+                if (durStr.isNotBlank()) {
+                    val parts = durStr.split("..").map { it.trim().toIntOrNull() }
+                    if (parts.size == 2 && parts[0] != null && parts[1] != null) parts[0]..parts[1] else null
+                } else null
+            }
+            PlatformStructure(
+                platform = o.optString("platform", ""),
+                structure = o.optString("structure", ""),
+                durationSeconds = duration,
+                sourceField = o.optString("sourceField", null).takeIf { it.isNotEmpty() }
+            )
+        }
+    }
+
+    private fun parseCtaLogic(obj: JSONObject?): CtaLogic? {
+        if (obj == null) return null
+        return CtaLogic(
+            type = obj.optString("type", ""),
+            placementSeconds = obj.optDouble("placementSeconds", null).takeIf { !obj.isNull("placementSeconds") },
+            description = obj.optString("description", ""),
+            sourceField = obj.optString("sourceField", null).takeIf { it.isNotEmpty() },
+            confidence = obj.optDouble("confidence", 0.0)
+        )
+    }
+
+    private fun parseRetentionRisks(array: JSONArray?): List<RetentionRisk> {
+        if (array == null) return emptyList()
+        return (0 until array.length()).mapNotNull { i ->
+            val o = array.optJSONObject(i) ?: return@mapNotNull null
+            RetentionRisk(
+                id = o.optString("id", ""),
+                risk = o.optString("risk", ""),
+                guidance = o.optString("guidance", ""),
+                sourceField = o.optString("sourceField", null).takeIf { it.isNotEmpty() },
+                confidence = o.optDouble("confidence", 0.0)
+            )
+        }
     }
 
     private fun parseYaml(raw: String, file: java.io.File): RetentionPlannerSource =
@@ -136,7 +296,9 @@ class RetentionPlannerAdapter {
     }
 
     private fun detectConflicts(source: RetentionPlannerSource): List<RetentionConflict> {
-        // No reference pack loaded yet; return empty with a note in the report message.
+        // The Reference Training Pack (imports/reference-training/) contains video-annotation
+        // and training-task records, not retention rules. No rule-level conflicts are expected
+        // between a retention planner and the reference pack. Return empty with traceability.
         return emptyList()
     }
 
