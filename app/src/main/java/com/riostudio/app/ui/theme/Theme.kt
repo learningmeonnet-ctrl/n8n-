@@ -1,10 +1,7 @@
 package com.riostudio.app.ui.theme
 
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.Color
@@ -50,11 +47,11 @@ private val DarkColorScheme = ColorScheme(
     onErrorContainer = Color(0xFFE5534B)
 )
 
-private val LightColorScheme = dynamicLightColorScheme()
+private val LightColorScheme = DarkColorScheme
 
 @Composable
 fun RIOTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
+    darkTheme: Boolean = true,
     content: @Composable () -> Unit
 ) {
     val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme

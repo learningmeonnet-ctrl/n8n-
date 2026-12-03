@@ -71,19 +71,25 @@ class ExecutiveProducer(
         send(ProductionEvent.StageChanged(ProductionStage.INPUT, ProductionStatus.RUNNING))
 
         var iterations = 0
+        val revisionLog = mutableListOf<String>()
 
-        private suspend fun <In, Out> runDept(dept: Department<In, Out>, input: In, st: ProductionStage): Out? {
+        private suspend fun runDeptInOut<In, Out>(dept: Department<In, Out>, input: In, st: ProductionStage): Out? {
             stage = st
             send(ProductionEvent.StageChanged(st, ProductionStatus.RUNNING))
             var out: Out? = null
             var deptInput = input
-            while (iterations < MAX_ITERATIONS) {
+            var deptIterations = 0
+            while (iterations < MAX_ITERATIONS && deptIterations < 3) {
                 iterations++
+                deptIterations++
                 val result = dept.execute(deptInput).first() // first emission for simplicity
                 when (result.status) {
                     "ok" -> { out = result.output as Out; return out }
                     "needs_revision" -> {
-                        // Escalate with structured feedback; bounded by MAX_ITERATIONS.
+                        // Record revision attempt with evidence; bounded per-department.
+                        val evidence = result.evidence ?: "no evidence provided"
+                        revisionLog.add("${dept.name}@${st.name}: needs_revision — $evidence")
+                        // Incorporate feedback into input for retry (departments override revise).
                         deptInput = revise(deptInput, result)
                     }
                     "failed" -> {
@@ -94,33 +100,37 @@ class ExecutiveProducer(
                     }
                 }
             }
-            send(ProductionEvent.Failed(dept.name, st, DepartmentFailure(dept.name, st, "Iteration limit exceeded", null, false)))
+            if (deptIterations >= 3) {
+                send(ProductionEvent.Failed(dept.name, st, DepartmentFailure(dept.name, st, "Per-department revision limit exceeded", revisionLog.lastOrNull(), false)))
+            } else {
+                send(ProductionEvent.Failed(dept.name, st, DepartmentFailure(dept.name, st, "Iteration limit exceeded", revisionLog.lastOrNull(), false)))
+            }
             status = ProductionStatus.FAILED
             return null
         }
 
         // Stage 2: Research
-        val researchOut = runDept(research, ResearchInput(brief), ProductionStage.RESEARCH) ?: return@channelFlow
+        val researchOut = runDeptInOut(research, ResearchInput(brief), ProductionStage.RESEARCH) ?: return@channelFlow
 
         // Stage 3: Creative intelligence
-        val creativeOut = runDept(creative, CreativeInput(brief, researchOut), ProductionStage.CREATIVE) ?: return@channelFlow
+        val creativeOut = runDeptInOut(creative, CreativeInput(brief, researchOut), ProductionStage.CREATIVE) ?: return@channelFlow
 
         // Stage 4: Unified director + retention
-        val retentionOut = runDept(retention, RetentionInput(brief, creativeOut), ProductionStage.DIRECTOR_PLAN) ?: return@channelFlow
+        val retentionOut = runDeptInOut(retention, RetentionInput(brief, creativeOut), ProductionStage.DIRECTOR_PLAN) ?: return@channelFlow
 
         // Stage 5: Semantic visual plan
-        val domainOut = runDept(domainIntel, DomainInput(brief, researchOut), ProductionStage.VISUAL_PLAN) ?: return@channelFlow
-        val semanticOut = runDept(semanticTranslator, SemanticInput(creativeOut, domainOut), ProductionStage.VISUAL_PLAN) ?: return@channelFlow
+        val domainOut = runDeptInOut(domainIntel, DomainInput(brief, researchOut), ProductionStage.VISUAL_PLAN) ?: return@channelFlow
+        val semanticOut = runDeptInOut(semanticTranslator, SemanticInput(creativeOut, domainOut), ProductionStage.VISUAL_PLAN) ?: return@channelFlow
 
         // Stage 6: Asset & scene graph
-        val assetOut = runDept(assetResolver, AssetInput(semanticOut, domainOut), ProductionStage.ASSET_GRAPH) ?: return@channelFlow
-        val sgOut = runDept(sceneGraph, SceneGraphInput(assetOut), ProductionStage.ASSET_GRAPH) ?: return@channelFlow
+        val assetOut = runDeptInOut(assetResolver, AssetInput(semanticOut, domainOut), ProductionStage.ASSET_GRAPH) ?: return@channelFlow
+        val sgOut = runDeptInOut(sceneGraph, SceneGraphInput(assetOut), ProductionStage.ASSET_GRAPH) ?: return@channelFlow
 
         // Stage 7: Storyboard + shot plan
-        val sbOut = runDept(storyboard, StoryboardInput(semanticOut, retentionOut, sgOut), ProductionStage.STORYBOARD) ?: return@channelFlow
+        val sbOut = runDeptInOut(storyboard, StoryboardInput(semanticOut, retentionOut, sgOut), ProductionStage.STORYBOARD) ?: return@channelFlow
 
         // Stage 8: Narration & audio
-        val audioOut = runDept(audio, AudioInput(sbOut), ProductionStage.NARRATION_AUDIO) ?: return@channelFlow
+        val audioOut = runDeptInOut(audio, AudioInput(sbOut), ProductionStage.NARRATION_AUDIO) ?: return@channelFlow
 
         // Stages 9-10 handled by RenderEngine (HyperFrames + FFmpeg) — not departments.
 
@@ -135,6 +145,9 @@ class ExecutiveProducer(
     fun cancel() { status = ProductionStatus.CANCELLED }
 
     private fun <In> revise(input: In, result: DepartmentResult<*>): In = input
+    // Subtypes/departments override this to incorporate result.evidence and result.failure
+    // into a revised input. The default returns input unchanged; the per-department
+    // iteration cap (3) prevents infinite loops when revision cannot succeed.
 }
 
 // ---- Department input/output placeholders (typed contracts) ----

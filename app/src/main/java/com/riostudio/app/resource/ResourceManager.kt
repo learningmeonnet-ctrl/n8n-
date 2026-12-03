@@ -2,6 +2,8 @@ package com.riostudio.app.resource
 
 import android.app.ActivityManager
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.os.BatteryManager
 import android.os.Build
 import android.os.PowerManager
@@ -111,6 +113,3 @@ data class Preflight(
     val memorySnapshot: MemorySnapshot = MemorySnapshot(-1, -1, false, -1),
     val thermal: ThermalStatus = ThermalStatus.Unknown
 )
-
-import android.content.IntentFilter
-import android.content.Intent
