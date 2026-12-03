@@ -68,10 +68,13 @@ The installable APK **cannot be produced in this sandbox**.
 | # | File | Issue | Fix |
 |---|------|-------|-----|
 | 1 | `app/src/main/java/com/riostudio/app/resource/ResourceManager.kt` | Import statements at bottom of file (invalid Kotlin) | Moved `import android.content.IntentFilter` and `import android.content.Intent` to top of file |
-| 2 | `app/src/main/java/com/riostudio/app/director/ExecutiveProducer.kt` | `private` modifier on local function `runDept` inside `channelFlow` (invalid Kotlin) | Renamed to `runDeptInOut`, removed `private` modifier |
-| 3 | `app/src/main/java/com/riostudio/app/director/ExecutiveProducer.kt` | `revise()` returned input unchanged; `needs_revision` looped until iteration limit | Added per-department iteration cap (3), revision log with evidence, structured failure on limit exceeded |
-| 4 | `app/src/main/java/com/riostudio/app/ui/screen/NewProductionScreen.kt` | `selectedPlatform.height` — property doesn't exist (PlatformProfile has `canvasHeight`) | Changed to `selectedPlatform.canvasHeight` |
-| 5 | `app/src/main/java/com/riostudio/app/ui/theme/Theme.kt` | Light theme used `dynamicLightColorScheme()`; requirement is dark interface only | Forced `darkTheme = true`, set `LightColorScheme = DarkColorScheme`, removed unused imports |
+| 2 | `app/src/main/java/com/riostudio/app/director/ExecutiveProducer.kt` | `private` modifier on local function `runDeptInOut` inside `channelFlow` (invalid Kotlin — local functions cannot have visibility modifiers) | Removed `private` modifier |
+| 3 | `app/src/main/java/com/riostudio/app/director/ExecutiveProducer.kt` | `CreativeBrief` used as type parameter in `Department<CreativeInput, CreativeBrief>` and `RetentionInput` but never defined | Added `CreativeBrief` data class with narrativeArc, tone, style, keyBeats |
+| 4 | `app/src/main/java/com/riostudio/app/director/ExecutiveProducer.kt` | `revise()` returned input unchanged; `needs_revision` looped until iteration limit | Added per-department iteration cap (3), revision log with evidence, structured failure on limit exceeded |
+| 5 | `app/src/main/java/com/riostudio/app/ui/screen/NewProductionScreen.kt` | `selectedPlatform.height` — property doesn't exist (PlatformProfile has `canvasHeight`) | Changed to `selectedPlatform.canvasHeight` |
+| 6 | `app/src/main/java/com/riostudio/app/ui/screen/NewProductionScreen.kt` | `RioColors.accent` used without importing `RioColors` | Added `import com.riostudio.app.ui.theme.RioColors` |
+| 7 | `app/src/main/java/com/riostudio/app/ui/theme/RioComponents.kt` | Duplicate `import androidx.compose.foundation.shape.RoundedShape` | Removed duplicate import |
+| 8 | `app/src/main/java/com/riostudio/app/ui/theme/Theme.kt` | Light theme used `dynamicLightColorScheme()`; requirement is dark interface only | Forced `darkTheme = true`, set `LightColorScheme = DarkColorScheme`, removed unused imports |
 
 ---
 
@@ -107,7 +110,6 @@ All 10 screens redesigned with professional dark studio palette:
 | `KokoroEngine` | Returns defaults/`false` | Kokoro ONNX on Android not benchmarked; no model integrated |
 | `KokoroModelManager` | Returns `false`/empty | No model assets available for install |
 | Department implementations | Stubs returning empty results | Concrete departments (Research, Creative, etc.) not implemented |
-| Real Retention Planner | Pending state | Real planner source not yet supplied |
 
 ---
 
@@ -135,8 +137,7 @@ All 10 screens redesigned with professional dark studio palette:
 3. **HyperFrames + FFmpeg not proven** — on-device rendering stack not verified.
 4. **Kokoro voice not benchmarked** — no ONNX Runtime integration or model assets.
 5. **Department implementations are stubs** — return typed empty results; real logic not implemented.
-6. **Real Retention Planner not supplied** — import contract reports pending state.
-7. **No tests executed** — no unit, integration, or device tests run.
+6. **No tests executed** — no unit, integration, or device tests run.
 
 ---
 
@@ -147,6 +148,6 @@ All 10 screens redesigned with professional dark studio palette:
 3. Implement concrete departments behind ExecutiveProducer contracts
 4. Integrate HyperFrames + FFmpeg rendering
 5. Benchmark Kokoro on-device
-6. Import real Retention Planner when supplied
+6. **Run Retention Planner import** — `rio_retention_planner.json` is already in `imports/retention-planner/`; call `RetentionPlannerAdapter.importPlanner()` to normalize and validate (4 hooks, 3 open loops, 3 payoffs, 3 risks).
 7. Run acceptance tests A–E on POCO X6 Pro
 8. Copy APK to `files/RIO-Studio.apk`

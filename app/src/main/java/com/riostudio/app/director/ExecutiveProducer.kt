@@ -73,7 +73,7 @@ class ExecutiveProducer(
         var iterations = 0
         val revisionLog = mutableListOf<String>()
 
-        private suspend fun runDeptInOut<In, Out>(dept: Department<In, Out>, input: In, st: ProductionStage): Out? {
+        suspend fun runDeptInOut<In, Out>(dept: Department<In, Out>, input: In, st: ProductionStage): Out? {
             stage = st
             send(ProductionEvent.StageChanged(st, ProductionStatus.RUNNING))
             var out: Out? = null
@@ -157,6 +157,12 @@ data class ResearchOutput(val sources: List<ResearchSource> = emptyList(), val f
 data class CreativeInput(val brief: UserBrief, val research: ResearchOutput)
 data class RetentionInput(val brief: UserBrief, val creative: CreativeBrief)
 data class RetentionPlan(val beats: List<String> = emptyList())
+data class CreativeBrief(
+    val narrativeArc: String,
+    val tone: String,
+    val style: String,
+    val keyBeats: List<String> = emptyList()
+)
 data class DomainInput(val brief: UserBrief, val facts: List<VerifiedFact> = emptyList())
 data class DomainContext(val domains: List<String> = emptyList())
 data class SemanticInput(val creative: CreativeBrief, val domains: DomainContext)
